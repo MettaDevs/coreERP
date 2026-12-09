@@ -44,7 +44,7 @@ final class BudgetedAssetController extends Controller
 
                     return $existing;
                 }
-                $code = $numbers->issueAsset($tenant, $key, $data['legal_entity_id'], $data['group_aset_id'], null, now()->toDateString());
+                $code = $numbers->issue('management-aset.budgeted-asset', $tenant, $key, $data['legal_entity_id']);
 
                 return Aset::withoutGlobalScope('actual')->create([
                     ...$data, 'tenant_id' => $tenant, 'creation_key' => $key, 'kode' => $code,

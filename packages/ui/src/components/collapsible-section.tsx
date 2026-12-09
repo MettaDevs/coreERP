@@ -129,7 +129,6 @@ function CollapsibleSection({
             <AccordionContent
                 className="min-w-0 px-3 pb-3 pt-3"
                 forceMount={preserveContent ? true : undefined}
-                hidden={preserveContent && !isOpen ? true : undefined}
             >
                 {children}
             </AccordionContent>

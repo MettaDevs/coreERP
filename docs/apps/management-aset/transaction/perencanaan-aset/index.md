@@ -21,7 +21,7 @@ Pilihan pengguna mengikuti konsep [Budgeted Fixed Asset BC](https://learn.micros
 | Resource/lifecycle | `aset_tr_aset.is_budgeted` dan status `budgeted`; identitas rencana tersimpan pada register yang sama |
 | Tenant/perusahaan/unit | Aset dan dokumen harus satu tenant/perusahaan; kebijakan tanggung jawab tetap diterapkan pada pemilihan dan penyimpanan |
 | Security | Perencanaan memakai `aset.read`; Baru memakai `aset.create`, koreksi kartu rencana memakai `aset.update` |
-| Nomor | Memakai reference `management-aset.asset-code` yang sama; tanggal pembuatan dipakai untuk konteks tahun sebelum ada perolehan aktual |
+| Nomor | Memakai reference `management-aset.budgeted-asset` khusus kartu rencana (`ASTP-00001`), terpisah dari nomenklatur penerimaan fisik |
 | Workflow | Tidak ada approval baru; membuat kartu rencana tidak menerima atau mengaktifkan barang |
 | API/audit | Lookup memakai GET aset; kartu rencana dan pilihan pada dokumen tetap diaudit sebagai record module |
 

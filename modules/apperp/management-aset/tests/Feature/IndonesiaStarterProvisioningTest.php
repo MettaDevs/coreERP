@@ -58,6 +58,7 @@ class IndonesiaStarterProvisioningTest extends TestCase
         $this->assertDatabaseHas('aset_m_kelompok_harta_fiskal', [
             'tenant_id' => $tenant,
             'template_key' => 'id:pmk72-2023:kelompok-1:v1',
+            'kode' => 'K1',
             'useful_life_years' => 4,
             'straight_line_rate_percent' => 25,
             'reducing_balance_rate_percent' => 50,

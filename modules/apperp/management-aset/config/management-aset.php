@@ -18,6 +18,7 @@ return [
             [
                 'template_key' => 'id:pmk72-2023:kelompok-1:v1',
                 'jurisdiction' => 'ID',
+                'kode' => 'K1',
                 'label' => 'Kelompok 1',
                 'regulation_reference' => null,
                 'effective_from' => '2023-07-17',
@@ -32,6 +33,7 @@ return [
             [
                 'template_key' => 'id:pmk72-2023:kelompok-2:v1',
                 'jurisdiction' => 'ID',
+                'kode' => 'K2',
                 'label' => 'Kelompok 2',
                 'regulation_reference' => null,
                 'effective_from' => '2023-07-17',
@@ -46,6 +48,7 @@ return [
             [
                 'template_key' => 'id:pmk72-2023:kelompok-3:v1',
                 'jurisdiction' => 'ID',
+                'kode' => 'K3',
                 'label' => 'Kelompok 3',
                 'regulation_reference' => null,
                 'effective_from' => '2023-07-17',
@@ -60,6 +63,7 @@ return [
             [
                 'template_key' => 'id:pmk72-2023:kelompok-4:v1',
                 'jurisdiction' => 'ID',
+                'kode' => 'K4',
                 'label' => 'Kelompok 4',
                 'regulation_reference' => null,
                 'effective_from' => '2023-07-17',
@@ -74,6 +78,7 @@ return [
             [
                 'template_key' => 'id:pmk72-2023:bangunan-permanen:v1',
                 'jurisdiction' => 'ID',
+                'kode' => 'BP',
                 'label' => 'Bangunan permanen',
                 'regulation_reference' => null,
                 'effective_from' => '2023-07-17',
@@ -88,6 +93,7 @@ return [
             [
                 'template_key' => 'id:pmk72-2023:bangunan-tidak-permanen:v1',
                 'jurisdiction' => 'ID',
+                'kode' => 'BT',
                 'label' => 'Bangunan tidak permanen',
                 'regulation_reference' => null,
                 'effective_from' => '2023-07-17',
@@ -102,6 +108,7 @@ return [
             [
                 'template_key' => 'id:pmk72-2023:tanah-bukan-objek-penyusutan:v1',
                 'jurisdiction' => 'ID',
+                'kode' => 'TNH',
                 'label' => 'Tanah (bukan objek penyusutan)',
                 'regulation_reference' => null,
                 'effective_from' => '2023-07-17',

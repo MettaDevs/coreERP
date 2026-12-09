@@ -76,3 +76,15 @@ number_sequences:
           - { type: context, value: acquisition_year, name: Tahun perolehan, length: 4 }
           - { type: constant, value: '.' }
           - { type: number, length: 4 }
+    - code: management-aset.budgeted-asset
+      name: Aset sebagai perencanaan
+      default_prefix: ASTP
+      allowed_scopes:
+        - legal_entity
+      default_settings:
+        minimum_number: 1
+        maximum_number: 99999
+        segments:
+          - { type: constant, value: ASTP }
+          - { type: constant, value: '-' }
+          - { type: number, length: 5 }

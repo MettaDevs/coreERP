@@ -58,27 +58,34 @@ export function appendRequestLines(
         return rows;
     }
 
-    const current = rows[currentIndex];
     const blank = createBlank();
-    const untouched =
-        current &&
-        !current.id &&
+    const isUntouched = (row: BarisPenerimaan | undefined) =>
+        Boolean(row) &&
+        !row!.id &&
         Object.entries(blank).every(
             ([key, value]) =>
                 key === 'clientKey' ||
-                JSON.stringify(current[key as keyof BarisPenerimaan]) ===
+                JSON.stringify(row![key as keyof BarisPenerimaan]) ===
                     JSON.stringify(value),
         );
+    const replaceIndex =
+        currentIndex >= 0
+            ? isUntouched(rows[currentIndex])
+                ? currentIndex
+                : -1
+            : rows.length === 1 && isUntouched(rows[0])
+              ? 0
+              : -1;
     const added = lines.map((line) => ({
         ...createBlank(),
         ...requestLinePatch(line, request),
     }));
 
-    return untouched
+    return replaceIndex >= 0
         ? [
-              ...rows.slice(0, currentIndex),
+              ...rows.slice(0, replaceIndex),
               ...added,
-              ...rows.slice(currentIndex + 1),
+              ...rows.slice(replaceIndex + 1),
           ]
         : [...rows, ...added];
 }
