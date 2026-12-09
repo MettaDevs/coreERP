@@ -467,6 +467,7 @@ class PerencanaanAsetTest extends TestCase
     {
         $asset = $this->createBudgetedAsset();
         $this->assertDatabaseHas('aset_tr_aset', ['id' => $asset['id'], 'is_budgeted' => true, 'lifecycle_state' => 'budgeted', 'acquisition_value' => 0, 'acquired_on' => null]);
+        $this->assertStringStartsWith($this->awalanNomor('management-aset.budgeted-asset').'-', $asset['kode']);
         $this->assertFalse(Aset::query()->whereKey($asset['id'])->exists());
         $this->headers(['management-aset.aset.read'])->getJson('/api/modules/management-aset/v1/aset?record_ids[]='.$asset['id'])
             ->assertOk()->assertJsonPath('data.0.is_budgeted', true);

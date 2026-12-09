@@ -104,4 +104,20 @@ assert.equal(
     'repeated select-all is idempotent',
 );
 assert.equal(appendRequestLines([manual], 0, request, [], blank).length, 1);
+const toolbarFromBlank = appendRequestLines(
+    [blank()],
+    -1,
+    request,
+    ['one', 'two'],
+    blank,
+);
+assert.equal(toolbarFromBlank.length, 2);
+assert.deepEqual(
+    toolbarFromBlank.map((row) => row.permintaan_pembelian_detail_id),
+    ['one', 'two'],
+);
+assert.equal(
+    appendRequestLines([manual], -1, request, ['one'], blank).length,
+    2,
+);
 console.log('Receipt request line selection: passed.');

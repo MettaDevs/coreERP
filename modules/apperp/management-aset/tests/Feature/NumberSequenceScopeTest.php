@@ -20,6 +20,7 @@ class NumberSequenceScopeTest extends TestCase
     // dibedakan jenis_dokumen. Daftar ini harus ikut berubah ketika manifest menambah reference.
     private const DOCUMENTS = [
         'management-aset.asset-code' => 'aset_tr_aset',
+        'management-aset.budgeted-asset' => 'aset_tr_aset',
         'management-aset.penerimaan-aset' => 'aset_tr_penerimaan_aset',
         'management-aset.perencanaan-aset' => 'aset_tr_perencanaan_aset',
         'management-aset.permintaan-pembelian-aset' => 'aset_tr_permintaan_pengadaan_aset',

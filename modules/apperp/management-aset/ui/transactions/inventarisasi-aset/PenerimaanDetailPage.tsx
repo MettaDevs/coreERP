@@ -79,7 +79,10 @@ import {
     penerimaanKosong,
     tanggalTampil,
 } from './penerimaan';
-import PurchaseRequestPicker from './PurchaseRequestPicker';
+import PurchaseRequestPicker, {
+    PurchaseRequestBatchDialog,
+} from './PurchaseRequestPicker';
+import type { PurchaseRequestCache } from './PurchaseRequestPicker';
 import {
     appendReceiptAssetTypes,
     receiptInputTotal,
@@ -286,7 +289,9 @@ export default function PenerimaanDetailPage({
         ),
     );
     const panelRef = useRef<HTMLDivElement>(null);
+    const requestCache = useRef<PurchaseRequestCache>(new Map());
     const [typePickerOpen, setTypePickerOpen] = useState(false);
+    const [requestBatchOpen, setRequestBatchOpen] = useState(false);
     // Saldo awal aset lama (area 10): tanpa vendor dan PPN, dengan akumulasi per buku.
     const saldoAwal = record.cara_perolehan === 'saldo_awal';
     const bukuGroup = useBukuGroup(
@@ -1539,6 +1544,9 @@ export default function PenerimaanDetailPage({
                                                                           portalContainer ??
                                                                           panelRef
                                                                       }
+                                                                      requestCache={
+                                                                          requestCache
+                                                                      }
                                                                       permissions={
                                                                           permissions
                                                                       }
@@ -2077,23 +2085,54 @@ export default function PenerimaanDetailPage({
                                                     : undefined
                                             }
                                             toolbar={
-                                                !readOnly &&
-                                                !record.details.some(
-                                                    (line) =>
-                                                        line.permintaan_pembelian_detail_id,
-                                                ) ? (
-                                                    <Button
-                                                        type="button"
-                                                        variant="ghost"
-                                                        disabled={menyimpan}
-                                                        onClick={() =>
-                                                            setTypePickerOpen(
-                                                                true,
-                                                            )
-                                                        }
-                                                    >
-                                                        Pilih jenis aset…
-                                                    </Button>
+                                                !readOnly ? (
+                                                    <div className="flex flex-wrap items-center gap-1">
+                                                        {record.cara_perolehan ===
+                                                            'pembelian' &&
+                                                            permissions.includes(
+                                                                'management-aset.permintaan-pembelian-aset.read',
+                                                            ) && (
+                                                                <Button
+                                                                    type="button"
+                                                                    variant="ghost"
+                                                                    disabled={
+                                                                        menyimpan ||
+                                                                        !(
+                                                                            record.legal_entity_id ??
+                                                                            context.legal_entity_id
+                                                                        )
+                                                                    }
+                                                                    onClick={() =>
+                                                                        setRequestBatchOpen(
+                                                                            true,
+                                                                        )
+                                                                    }
+                                                                >
+                                                                    Ambil dari
+                                                                    permintaan…
+                                                                </Button>
+                                                            )}
+                                                        {!record.details.some(
+                                                            (line) =>
+                                                                line.permintaan_pembelian_detail_id,
+                                                        ) && (
+                                                            <Button
+                                                                type="button"
+                                                                variant="ghost"
+                                                                disabled={
+                                                                    menyimpan
+                                                                }
+                                                                onClick={() =>
+                                                                    setTypePickerOpen(
+                                                                        true,
+                                                                    )
+                                                                }
+                                                            >
+                                                                Pilih jenis
+                                                                aset…
+                                                            </Button>
+                                                        )}
+                                                    </div>
                                                 ) : undefined
                                             }
                                             footer={
@@ -2211,6 +2250,34 @@ export default function PenerimaanDetailPage({
                                             }));
                                             setTypePickerOpen(false);
                                         }}
+                                    />
+                                )}
+                                {!readOnly && (
+                                    <PurchaseRequestBatchDialog
+                                        open={requestBatchOpen}
+                                        onOpenChange={setRequestBatchOpen}
+                                        companyId={
+                                            record.legal_entity_id ??
+                                            context.legal_entity_id ??
+                                            undefined
+                                        }
+                                        orgUnitId={context.org_unit_id}
+                                        permissions={permissions}
+                                        rows={record.details}
+                                        requestCache={requestCache}
+                                        readOnly={readOnly}
+                                        onSelectLines={(request, ids) =>
+                                            setRecord((previous) => ({
+                                                ...previous,
+                                                details: appendRequestLines(
+                                                    previous.details,
+                                                    -1,
+                                                    request,
+                                                    ids,
+                                                    barisKosong,
+                                                ),
+                                            }))
+                                        }
                                     />
                                 )}
                             </div>

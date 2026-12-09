@@ -27,7 +27,7 @@
     summary: Membuat aset sebagai perencanaan di register tanpa posting aktual
     description: |
       Memerlukan aset.create dan kebijakan tanggung jawab perusahaan/unit pilihan.
-      Idempotency-Key wajib; kode memakai reference management-aset.asset-code.
+      Idempotency-Key wajib; kode memakai reference management-aset.budgeted-asset.
       is_budgeted wajib true. Tanggal perolehan/pemakaian serta nilai perolehan
       aktual dilarang. Server membuat lifecycle_state budgeted tanpa buku,
       penempatan, ledger, atau feed posting. Percobaan ulang mengembalikan record yang sama.

@@ -405,7 +405,7 @@ final class ProvisionIndonesiaStarterData
                 'depreciable' => $item['depreciable'],
                 'aktif' => $item['aktif'],
             ];
-            $ids[$item['template_key']] = $this->ensureReference($tenantId, $item['template_key'], $values);
+            $ids[$item['template_key']] = $this->ensureReference($tenantId, $item['template_key'], $values, $item['kode'] ?? null);
         }
 
         return $ids;
@@ -622,7 +622,7 @@ final class ProvisionIndonesiaStarterData
     }
 
     /** @param array<string, mixed> $values */
-    private function ensureReference(string $tenantId, string $templateKey, array $values): string
+    private function ensureReference(string $tenantId, string $templateKey, array $values, ?string $defaultCode = null): string
     {
         // `withTrashed` pada seluruh pembacaan di sini: referensi yang sudah diarsipkan
         // justru harus ditemukan, karena barisnya dihidupkan kembali, bukan dibuat ulang.
@@ -631,8 +631,15 @@ final class ProvisionIndonesiaStarterData
             ->toBase()->first();
         if ($existing) {
             $this->assertSame($existing, $values, 'referensi fiskal '.$templateKey);
+            $updates = [];
             if ($existing->deleted_at !== null) {
-                KelompokHartaFiskal::withTrashed()->where('id', $existing->id)->update(['deleted_at' => null, 'updated_at' => now()]);
+                $updates['deleted_at'] = null;
+            }
+            if ($existing->kode === null && $defaultCode !== null) {
+                $updates['kode'] = $defaultCode;
+            }
+            if ($updates !== []) {
+                KelompokHartaFiskal::withTrashed()->where('id', $existing->id)->update([...$updates, 'updated_at' => now()]);
             }
 
             return $existing->id;
@@ -641,6 +648,7 @@ final class ProvisionIndonesiaStarterData
         try {
             $id = $this->simpan(KelompokHartaFiskal::class, $tenantId, [
                 'template_key' => $templateKey,
+                ...($defaultCode !== null ? ['kode' => $defaultCode] : []),
                 ...$values,
             ]);
         } catch (QueryException $exception) {
