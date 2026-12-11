@@ -85,6 +85,8 @@ function ActionButton({
 
     return (
         <Button
+            // Satu klik bisa mengganti Ubah/Baru menjadi Simpan. Elemen lama tidak boleh ikut submit.
+            key={type}
             {...props}
             data-slot="action-button"
             data-action={action}

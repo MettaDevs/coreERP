@@ -120,6 +120,16 @@ export default function MasterDetailPage({
         commitSelect(id);
     }
 
+    function requestEdit() {
+        if (!selected) {
+            return;
+        }
+
+        setSnapshot(selected);
+        setMode('edit');
+        setShowDetail(true);
+    }
+
     function cancelEditing() {
         setDirty(false);
         setFormNonce((current) => current + 1);
@@ -220,7 +230,7 @@ export default function MasterDetailPage({
                                 action="edit"
                                 type="button"
                                 disabled={!selected}
-                                onClick={() => setMode('edit')}
+                                onClick={requestEdit}
                             />
                         )}
                         {can('create') && (
@@ -302,12 +312,7 @@ export default function MasterDetailPage({
                     permissions={permissions}
                     canEdit={can('update')}
                     saving={saving}
-                    onRequestEdit={() => {
-                        setSnapshot(selected);
-                        setSelectedId(selected?.id ?? null);
-                        setMode('edit');
-                        setShowDetail(true);
-                    }}
+                    onRequestEdit={requestEdit}
                     onDirtyChange={setDirty}
                     onSavingChange={setSaving}
                     onSaved={(savedRecord) => {
