@@ -99,6 +99,7 @@ x-app-environment: &app-environment
   # (`league/flysystem-aws-s3-v3`) ada di dependency Core sejak 28 September 2026 — sebelumnya tidak, sehingga
   # disk ini belum pernah benar-benar berfungsi. Penyimpannya RustFS, lihat `core-rustfs` di bawah.
   FILESYSTEM_DISK: ${FILESYSTEM_DISK:-s3}
+  COREERP_REPORTING_DISK: ${COREERP_REPORTING_DISK:-s3}
   AWS_ACCESS_KEY_ID: ${RUSTFS_ACCESS_KEY:-coreerp}
   AWS_SECRET_ACCESS_KEY: ${RUSTFS_SECRET_KEY:?RUSTFS_SECRET_KEY wajib}
   AWS_DEFAULT_REGION: ${AWS_DEFAULT_REGION:-us-east-1}
