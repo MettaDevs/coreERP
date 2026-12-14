@@ -65,7 +65,7 @@ class PermintaanPembelianAsetTest extends TestCase
         $pengubah = $this->sebagaiPengguna($this->tenantId, ['management-aset.permintaan-pembelian-aset.read', 'management-aset.permintaan-pembelian-aset.update']);
 
         $baru = $pengubah->patchJson(self::API.$id, [...$this->payload('Simpan pertama', 2), 'version' => 1])
-            ->assertOk()->json('data.version');
+            ->assertOk()->assertJsonPath('data.details.0.nama_aset', 'Kursi tunggu')->json('data.version');
         $this->assertGreaterThan(1, $baru);
         $pengubah->patchJson(self::API.$id, [...$this->payload('Simpan kedua', 7), 'version' => 1])
             ->assertConflict()
@@ -141,10 +141,12 @@ class PermintaanPembelianAsetTest extends TestCase
         $record = $this->sebagaiPengguna($this->tenantId, ['management-aset.permintaan-pembelian-aset.create'])
             ->withHeader('Idempotency-Key', 'request-'.Str::ulid())->postJson(rtrim(self::API, '/'), $this->payload('Untuk kantor', 2))->assertCreated()->json('data');
         $this->sebagaiPengguna($this->tenantId, ['management-aset.permintaan-pembelian-aset.read'])->getJson(self::API.$record['id'])
-            ->assertOk()->assertJsonPath('data.details.0.remaining_quantity', 2)->assertJsonPath('data.details.0.planning_code', 'PLAN-TEST');
+            ->assertOk()->assertJsonPath('data.details.0.nama_aset', 'Kursi tunggu')
+            ->assertJsonPath('data.details.0.remaining_quantity', 2)->assertJsonPath('data.details.0.planning_code', 'PLAN-TEST');
         $context = new ReportContext($this->tenantId, $this->legalEntityId, $this->orgUnitId, (string) Str::ulid(), ['management-aset.permintaan-pembelian-aset.read'], ['management-aset.asset-responsibility' => ['all' => true, 'scope_grants' => []]], 'Asia/Makassar');
         $data = app(TenantRunner::class)->runFor($this->tenantId, fn () => (new PurchaseRequestDocument)->data($context, ['id' => $record['id']]));
         $this->assertSame('PLAN-TEST', $data->tables['lines'][0]['planning_code']);
+        $this->assertSame('Kursi tunggu', $data->tables['lines'][0]['name']);
         $this->assertSame($record['kode'], $data->fields['code']);
         $planId = DB::table('aset_tr_perencanaan_aset_details')->where('id', $this->planningLine()['id'])->value('planning_id');
         $this->sebagaiPengguna($this->tenantId, ['management-aset.perencanaan-aset.archive'])
@@ -203,7 +205,7 @@ class PermintaanPembelianAsetTest extends TestCase
     {
         $id = (string) Str::ulid();
         $now = now();
-        DB::table('aset_m_jenis_aset')->insert(['id' => $id, 'tenant_id' => $this->tenantId, 'creation_key' => 'type-'.Str::ulid(), 'kode' => 'J'.Str::random(6), 'nama' => 'Kursi tunggu', 'aktif' => true, 'created_at' => $now, 'updated_at' => $now]);
+        DB::table('aset_m_jenis_aset')->insert(['id' => $id, 'tenant_id' => $this->tenantId, 'creation_key' => 'type-'.Str::ulid(), 'kode' => 'J'.Str::random(6), 'nama' => 'Perabot', 'aktif' => true, 'created_at' => $now, 'updated_at' => $now]);
 
         return $id;
     }
