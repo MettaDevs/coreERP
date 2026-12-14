@@ -183,10 +183,11 @@ class PermintaanPengadaanAsetController extends Controller
     private function replaceDetails(string $id, array $details): void
     {
         $names = PerencanaanAsetDetail::query()->whereIn('id', array_column($details, 'planning_detail_id'))->pluck('nama_aset', 'id');
-        foreach (array_values($details) as $index => $detail) {
+        $lineNumber = 0;
+        foreach ($details as $detail) {
             PermintaanPengadaanAsetDetail::create([
                 'request_id' => $id,
-                'line_number' => $index + 1,
+                'line_number' => ++$lineNumber,
                 'planning_detail_id' => $detail['planning_detail_id'],
                 'jenis_aset_id' => $detail['jenis_aset_id'],
                 'satuan_id' => $detail['satuan_id'],
