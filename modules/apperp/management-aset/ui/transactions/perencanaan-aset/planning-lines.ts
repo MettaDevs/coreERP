@@ -30,6 +30,19 @@ export function createPlanningLine(lineKey: string): PlanningDraftDetail {
     };
 }
 
+export function planningLinePayload(line: PlanningDraftDetail) {
+    return {
+        id: line.id,
+        planned_asset_id: line.planned_asset_id,
+        satuan_id: line.satuan_id,
+        quantity: line.quantity,
+        requested_specification: line.requested_specification,
+        needed_on: line.needed_on,
+        funding_source_id: line.funding_source_id,
+        estimated_unit_price: line.estimated_unit_price,
+    };
+}
+
 export function clearPlanningAssets(
     lines: PlanningDraftDetail[],
 ): PlanningDraftDetail[] {

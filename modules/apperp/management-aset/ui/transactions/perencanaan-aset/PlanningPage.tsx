@@ -44,7 +44,11 @@ import { useRecordCardDirty } from '../_shared/use-record-card-dirty';
 import { useRecordQueryTarget } from '../_shared/use-record-query-target';
 import BudgetedAssetCard from '../inventarisasi-aset/BudgetedAssetCard';
 import { FundingSourceLookup } from './FundingSourceLookup';
-import { clearPlanningAssets, createPlanningLine } from './planning-lines';
+import {
+    clearPlanningAssets,
+    createPlanningLine,
+    planningLinePayload,
+} from './planning-lines';
 import type {
     PlanningDetail as Detail,
     PlanningDraftDetail as DraftDetail,
@@ -441,7 +445,7 @@ export default function PlanningPage({
             planning_year_id: editing.planning_year_id,
             responsible_user_id: editing.responsible_user_id,
             description: editing.description || null,
-            details: clearPlanningAssets(editing.details),
+            details: editing.details.map(planningLinePayload),
         };
 
         try {
